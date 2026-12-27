@@ -40,7 +40,7 @@ on `target_arn`; set `create_role = false` and pass `role_arn` to reuse a role.
 
 ```hcl
 module "notify_deliver_schedule" {
-  source = "git::https://github.com/PlatformStackPulse/tf-molecule-eventbridge-schedule-aws.git?ref=v1.0.0"
+  source = "git::https://github.com/PlatformStackPulse/tf-molecule-eventbridge-schedule-aws.git?ref=v1.0.1"
 
   namespace   = "psp"
   environment = "prod"
@@ -74,9 +74,9 @@ module "notify_deliver_schedule" {
 
 | Name | Source | Version |
 |------|--------|---------|
-| <a name="module_schedule"></a> [schedule](#module\_schedule) | git::https://github.com/PlatformStackPulse/tf-atom-eventbridge-schedule-aws.git | 49adb784dd46eec970d7c6abd8783624f9665360 |
-| <a name="module_scheduler_role"></a> [scheduler\_role](#module\_scheduler\_role) | git::https://github.com/PlatformStackPulse/tf-atom-iam-role-aws.git | c6bc7003dc846b588c7334180f80217a3bad08f1 |
-| <a name="module_scheduler_role_policy"></a> [scheduler\_role\_policy](#module\_scheduler\_role\_policy) | git::https://github.com/PlatformStackPulse/tf-atom-iam-role-policy-aws.git | b0613be694daf7898f1b7a446cd1cf9808c24eab |
+| <a name="module_schedule"></a> [schedule](#module\_schedule) | git::https://github.com/PlatformStackPulse/tf-atom-eventbridge-schedule-aws.git | v1.0.0 |
+| <a name="module_scheduler_role"></a> [scheduler\_role](#module\_scheduler\_role) | git::https://github.com/PlatformStackPulse/tf-atom-iam-role-aws.git | v1.1.0 |
+| <a name="module_scheduler_role_policy"></a> [scheduler\_role\_policy](#module\_scheduler\_role\_policy) | git::https://github.com/PlatformStackPulse/tf-atom-iam-role-policy-aws.git | v1.1.0 |
 | <a name="module_this"></a> [this](#module\_this) | git::https://github.com/PlatformStackPulse/tf-label.git | v1.0.0 |
 
 ### Resources
