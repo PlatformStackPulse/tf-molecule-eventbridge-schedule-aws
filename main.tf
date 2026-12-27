@@ -10,8 +10,6 @@
 # the permission to invoke var.target_arn (var.target_action, default
 # lambda:InvokeFunction). Set create_role = false and pass role_arn to reuse an
 # existing role.
-# NOTE: the schedule atom source below is the LOCAL path for validation; on
-# publish it is pinned to git::...tf-atom-eventbridge-schedule-aws?ref=<sha>.
 # =============================================================================
 
 data "aws_caller_identity" "current" {}
@@ -21,7 +19,7 @@ locals {
 }
 
 module "scheduler_role" {
-  source = "git::https://github.com/PlatformStackPulse/tf-atom-iam-role-aws.git?ref=c6bc7003dc846b588c7334180f80217a3bad08f1"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-iam-role-aws.git?ref=v1.1.0"
 
   context    = module.this.context
   enabled    = var.create_role
@@ -42,7 +40,7 @@ module "scheduler_role" {
 }
 
 module "scheduler_role_policy" {
-  source = "git::https://github.com/PlatformStackPulse/tf-atom-iam-role-policy-aws.git?ref=b0613be694daf7898f1b7a446cd1cf9808c24eab"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-iam-role-policy-aws.git?ref=v1.1.0"
 
   context    = module.this.context
   enabled    = var.create_role
@@ -62,7 +60,7 @@ module "scheduler_role_policy" {
 }
 
 module "schedule" {
-  source = "git::https://github.com/PlatformStackPulse/tf-atom-eventbridge-schedule-aws.git?ref=49adb784dd46eec970d7c6abd8783624f9665360"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-eventbridge-schedule-aws.git?ref=v1.0.0"
 
   context = module.this.context
 
